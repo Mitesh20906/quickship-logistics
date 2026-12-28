@@ -13,6 +13,11 @@ import {
 } from "@/lib/site-config";
 
 describe("site-config helpers", () => {
+  it("defaults SITE_URL to the production Vercel URL without quickship.example", () => {
+    expect(SITE_URL).toBe("https://quickship-logistics-orpin.vercel.app");
+    expect(SITE_URL).not.toContain("quickship.example");
+  });
+
   it("builds normalized absolute URLs", () => {
     expect(absoluteUrl("/")).toBe(SITE_URL);
     expect(absoluteUrl("/track")).toBe(`${SITE_URL}/track`);

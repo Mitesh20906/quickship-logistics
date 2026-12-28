@@ -42,6 +42,11 @@ Audit of all four existing QuickShip routes conducted against the Phase 1 produc
 - `X-Powered-By` response header is removed via `poweredByHeader: false`.
 
 ## 6. Limitations & Remaining Work
-- The default canonical origin `https://quickship.example` is a configurable placeholder until a real production domain is assigned via `NEXT_PUBLIC_SITE_URL`.
-- Real-world indexing, Google Search Console submission, and rich-result testing require a publicly deployed domain (intentionally deferred beyond Phase 2).
-- Demo contact info and demo shipment records remain placeholder data and must be replaced before live commercial launch.
+- Real-world indexing, Google Search Console submission, and rich-result testing against the live URL (`https://quickship-logistics-orpin.vercel.app`) require pushing the latest local audit fixes and redeploying on Vercel.
+- Demo tracking records and demo contact channel labels remain demonstration data and are not connected to live operations.
+
+## 7. Post-Deployment Audit Fixes (Applied Locally)
+- Replaced placeholder fallback URL `https://quickship.example` with `https://quickship-logistics-orpin.vercel.app` in `src/lib/site-config.ts` and `.env.example` (preserving `NEXT_PUBLIC_SITE_URL` override support). This aligns canonical URLs, Open Graph URLs/images, `robots.txt`, `sitemap.xml`, and JSON-LD with the deployed Vercel origin.
+- Removed placeholder `email`, `telephone`, and `address` properties (`DEMO_CONTACT`) from the homepage `Organization` JSON-LD schema while keeping `name`, `url`, `description`, `logo`, and the existing `WebSite`, `ItemList`/`Service`, and `ContactPage` schemas intact.
+- Updated user-facing copy on the footer, `/track`, and `/contact` to remove `"Phase 1"` / developer-oriented wording while retaining clear demo disclosures.
+- **Note:** Previously recorded Lighthouse baseline/after measurements were **not** modified because no new Lighthouse run was performed during this cleanup pass.

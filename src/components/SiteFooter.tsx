@@ -96,16 +96,16 @@ export function SiteFooter() {
           <div>
             <h2 className="text-sm font-semibold text-ink">Contact (Demo)</h2>
             <ul className="mt-3 space-y-2.5 text-sm text-ink-muted">
-              <li>support@quickship.example</li>
-              <li>+91 (080) 4000-0192</li>
+              <li>Email: Demo only (no live inbox)</li>
+              <li>Phone: Demo only (not active)</li>
               <li>Mon – Sat, 8:00 AM – 8:00 PM IST</li>
-              <li>Bengaluru, India</li>
+              <li>Sample demonstration site</li>
             </ul>
           </div>
         </div>
 
         <div className="mt-10 flex flex-col gap-3 border-t border-line-subtle pt-6 text-xs text-ink-muted sm:flex-row sm:items-center sm:justify-between">
-          <p>© 2026 QuickShip Logistics. Phase 1 prototype.</p>
+          <p>© 2026 QuickShip Logistics. Demonstration website.</p>
           <p>
             Tracking records and contact details shown on this site are sample
             demo data.

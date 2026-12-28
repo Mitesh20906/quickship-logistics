@@ -8,7 +8,9 @@ describe("Parcel tracking flows (TrackingClient)", () => {
   it("renders demo data notice and initial sample shipments table", () => {
     render(<TrackingClient />);
 
-    expect(screen.getByRole("note")).toHaveTextContent(/Demo Shipment Data/i);
+    const note = screen.getByRole("note");
+    expect(note).toHaveTextContent(/Demo Shipment Data/i);
+    expect(note).not.toHaveTextContent(/Phase 1/i);
     const table = screen.getByRole("table");
     const rows = within(table).getAllByRole("row");
     // 1 header row + 4 demo shipments

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-const DEFAULT_SITE_URL = "https://quickship.example";
+const DEFAULT_SITE_URL = "https://quickship-logistics-orpin.vercel.app";
 
 function normalizeBaseUrl(rawUrl?: string): string {
   const candidate = rawUrl?.trim();
@@ -19,16 +19,6 @@ export const SITE_NAME = "QuickShip";
 export const SITE_FULL_NAME = "QuickShip — Logistics & Parcel Tracking Platform";
 export const SITE_DESCRIPTION =
   "Reliable last-mile delivery, regional parcel transport, and clear shipment tracking across urban and inter-city corridors.";
-
-export const DEMO_CONTACT = {
-  email: "support@quickship.example",
-  phone: "+91 (080) 4000-0192",
-  locality: "Bengaluru",
-  region: "Karnataka",
-  postalCode: "560038",
-  country: "IN",
-  streetAddress: "42 Outer Ring Road, Indiranagar",
-} as const;
 
 export function absoluteUrl(path: string): string {
   const normalizedPath = path.startsWith("/") ? path : `/${path}`;

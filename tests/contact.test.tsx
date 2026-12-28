@@ -85,7 +85,7 @@ describe("ContactForm validation and submission", () => {
     await user.click(screen.getByRole("button", { name: "Submit Inquiry" }));
 
     expect(
-      screen.getByRole("heading", { name: /Message validated \(client-side preview\)/i })
+      screen.getByRole("heading", { name: /Inquiry received \(demo preview\)/i })
     ).toBeInTheDocument();
     expect(screen.getByText(/not sent to a server or email inbox/i)).toBeInTheDocument();
     expect(screen.getByText("QS-104829")).toBeInTheDocument();
@@ -96,15 +96,26 @@ describe("ContactForm validation and submission", () => {
 });
 
 describe("ContactPage layout and structured data", () => {
-  it("renders single h1, demo support details, and valid ContactPage JSON-LD", () => {
+  it("renders single h1, customer-friendly wording, demo notice, and valid ContactPage JSON-LD", () => {
     const { container } = render(<ContactPage />);
 
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
+    expect(
+      screen.getByText(
+        /Have a question about a shipment or our delivery services\? Send us your inquiry\./i
+      )
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        /Demo form: Your information stays in this browser and is not sent to a server\./i
+      )
+    ).toBeInTheDocument();
     expect(screen.getByRole("complementary", { name: "Demo contact details" })).toBeInTheDocument();
-    expect(screen.getByText("support@quickship.example")).toBeInTheDocument();
+    expect(container.textContent).not.toMatch(/Phase 1|quickship\.example|client-side validation/i);
 
     const script = container.querySelector('script[type="application/ld+json"]');
     expect(script).not.toBeNull();
+    expect(script?.textContent).not.toContain("quickship.example");
     const schema = JSON.parse(script?.textContent ?? "") as { "@type": string };
     expect(schema["@type"]).toBe("ContactPage");
   });

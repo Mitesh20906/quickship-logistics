@@ -98,19 +98,29 @@ describe("HomePage content and accessibility", () => {
     // Organization & WebSite JSON-LD
     const script = container.querySelector('script[type="application/ld+json"]');
     expect(script).not.toBeNull();
+    expect(script?.textContent).not.toContain("quickship.example");
     const schema = JSON.parse(script?.textContent ?? "") as {
-      "@graph": Array<{ "@type": string }>;
+      "@graph": Array<Record<string, unknown>>;
     };
     expect(schema["@graph"].map((node) => node["@type"])).toEqual([
       "Organization",
       "WebSite",
     ]);
+    const orgNode = schema["@graph"][0];
+    expect(orgNode.name).toBe("QuickShip");
+    expect(orgNode.url).toBe("https://quickship-logistics-orpin.vercel.app");
+    expect(orgNode.logo).toBe(
+      "https://quickship-logistics-orpin.vercel.app/icon.svg"
+    );
+    expect(orgNode).not.toHaveProperty("email");
+    expect(orgNode).not.toHaveProperty("telephone");
+    expect(orgNode).not.toHaveProperty("address");
   });
 });
 
 describe("SiteFooter links and demo disclosure", () => {
   it("links to valid service anchors and discloses sample demo data", () => {
-    render(<SiteFooter />);
+    const { container } = render(<SiteFooter />);
 
     const validServiceIds = new Set(DELIVERY_SERVICES.map((s) => s.id));
     const serviceLinks = screen
@@ -123,8 +133,8 @@ describe("SiteFooter links and demo disclosure", () => {
       expect(validServiceIds.has(id)).toBe(true);
     }
 
-    expect(
-      screen.getByText(/sample demo data/i)
-    ).toBeInTheDocument();
+    expect(screen.getByText(/sample demo data/i)).toBeInTheDocument();
+    expect(screen.getByText(/Demonstration website/i)).toBeInTheDocument();
+    expect(container.textContent).not.toMatch(/Phase 1|prototype|quickship\.example/i);
   });
 });

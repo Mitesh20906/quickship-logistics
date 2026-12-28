@@ -174,12 +174,12 @@ export function ContactForm() {
               id="contact-success-heading"
               className="text-xl font-semibold text-ink"
             >
-              Message validated (client-side preview)
+              Inquiry received (demo preview)
             </h2>
             <p className="text-sm text-ink-muted">
-              Thank you, {submittedData.fullName}. Because Phase 1 has no
-              backend integration, this message was not sent to a server or
-              email inbox.
+              Thank you, {submittedData.fullName}. This contact form is a
+              demonstration, so your message stayed in this browser and was not
+              sent to a server or email inbox.
             </p>
           </div>
         </div>
@@ -237,7 +237,6 @@ export function ContactForm() {
         </h2>
         <p className="mt-1 text-sm text-ink-muted">
           Required fields are marked with <span aria-hidden="true">*</span>.
-          Validation runs entirely in your browser.
         </p>
       </div>
 
@@ -456,7 +455,8 @@ export function ContactForm() {
 
       <div className="flex flex-col gap-3 border-t border-line-subtle pt-5 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-xs text-ink-muted">
-          Demo form: no data leaves your browser.
+          Demo form: Your information stays in this browser and is not sent to a
+          server.
         </p>
         <button type="submit" className="qs-btn-primary sm:min-w-44">
           Submit Inquiry

@@ -42,9 +42,8 @@ export default function ContactPage() {
             Get in touch with QuickShip
           </h1>
           <p className="text-base text-ink-secondary">
-            Have a question about a demo parcel, delivery window, or business
-            shipping option? Fill out the form below to test client-side
-            validation.
+            Have a question about a shipment or our delivery services? Send us
+            your inquiry.
           </p>
         </header>
 
@@ -69,7 +68,9 @@ export default function ContactPage() {
                   </span>
                   <div>
                     <p className="font-semibold text-ink">Email</p>
-                    <p className="text-ink-muted">support@quickship.example</p>
+                    <p className="text-ink-muted">
+                      Demo only — no live inbox configured
+                    </p>
                   </div>
                 </li>
                 <li className="flex items-start gap-3">
@@ -78,7 +79,9 @@ export default function ContactPage() {
                   </span>
                   <div>
                     <p className="font-semibold text-ink">Phone</p>
-                    <p className="text-ink-muted">+91 (080) 4000-0192</p>
+                    <p className="text-ink-muted">
+                      Demo only — no live support line
+                    </p>
                   </div>
                 </li>
                 <li className="flex items-start gap-3">
@@ -88,7 +91,7 @@ export default function ContactPage() {
                   <div>
                     <p className="font-semibold text-ink">Regional Dispatch</p>
                     <p className="text-ink-muted">
-                      42 Outer Ring Road, Indiranagar, Bengaluru 560038
+                      Demo only — no active dispatch hub
                     </p>
                   </div>
                 </li>
@@ -96,12 +99,12 @@ export default function ContactPage() {
 
               <div className="border-t border-line-subtle pt-4 text-xs text-ink-muted">
                 <p className="font-semibold text-ink-secondary">
-                  Operating Hours
+                  Operating Hours (Demo)
                 </p>
                 <p className="mt-1">Monday – Saturday, 8:00 AM – 8:00 PM IST</p>
                 <p className="mt-2">
-                  All addresses, emails, and phone numbers on this page are
-                  placeholder demo details for Phase 1.
+                  Support channel details shown on this page are for
+                  demonstration purposes only.
                 </p>
               </div>
             </div>

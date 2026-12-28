@@ -81,7 +81,7 @@ function TrackingWorkspace({ initialParam }: { initialParam: string }) {
         <p>
           <strong className="font-semibold">Demo Shipment Data:</strong> This
           tracking lookup searches static sample records stored in the app for
-          Phase 1 demonstration. No live carrier API or database is connected.
+          demonstration purposes. No live carrier API or database is connected.
         </p>
       </div>
 

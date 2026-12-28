@@ -9,7 +9,6 @@ import {
 import { JsonLd } from "@/components/JsonLd";
 import { DELIVERY_SERVICES, HOW_IT_WORKS_STEPS } from "@/data/services";
 import {
-  DEMO_CONTACT,
   SITE_DESCRIPTION,
   SITE_FULL_NAME,
   SITE_NAME,
@@ -33,17 +32,7 @@ const ORGANIZATION_AND_WEBSITE_SCHEMA = {
       name: SITE_NAME,
       url: SITE_URL,
       description: SITE_DESCRIPTION,
-      email: DEMO_CONTACT.email,
-      telephone: DEMO_CONTACT.phone,
       logo: absoluteUrl("/icon.svg"),
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: DEMO_CONTACT.streetAddress,
-        addressLocality: DEMO_CONTACT.locality,
-        addressRegion: DEMO_CONTACT.region,
-        postalCode: DEMO_CONTACT.postalCode,
-        addressCountry: DEMO_CONTACT.country,
-      },
     },
     {
       "@type": "WebSite",
