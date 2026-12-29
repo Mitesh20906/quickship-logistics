@@ -95,6 +95,14 @@ describe("HomePage content and accessibility", () => {
     const howSection = howHeading.closest("section");
     expect(within(howSection!).getAllByRole("listitem")).toHaveLength(4);
 
+    // Bottom CTA copy (clear demo disclosure, no developer-oriented wording)
+    expect(
+      screen.getByText(
+        "Try our demo parcel tracker or visit our contact page to preview the inquiry form."
+      )
+    ).toBeInTheDocument();
+    expect(container.textContent).not.toMatch(/validated contact form/i);
+
     // Organization & WebSite JSON-LD
     const script = container.querySelector('script[type="application/ld+json"]');
     expect(script).not.toBeNull();

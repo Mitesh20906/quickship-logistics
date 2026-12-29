@@ -328,8 +328,8 @@ export default function HomePage() {
                   Ready to check a shipment or ask about shipping options?
                 </h2>
                 <p className="text-sm leading-relaxed text-slate-300 sm:text-base">
-                  Try our demo parcel tracker or send an inquiry through our
-                  validated contact form.
+                  Try our demo parcel tracker or visit our contact page to
+                  preview the inquiry form.
                 </p>
               </div>
               <div className="flex flex-wrap gap-3">
